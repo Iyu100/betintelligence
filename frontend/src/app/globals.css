@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --orange:      #ff5c1a;
+  --orange-glow: rgba(255, 92, 26, 0.25);
+  --blue-acc:    #4f8ef7;
+  --green-acc:   #10b981;
+  --yellow-acc:  #f59e0b;
+  --red-acc:     #ef4444;
+  --bg-900:      #03070f;
+  --bg-700:      #0a1425;
+  --bg-600:      #0f1c32;
+  --bg-500:      #152540;
+  --border:      rgba(255, 255, 255, 0.06);
+  --border-h:    rgba(255, 255, 255, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-900);
+  color: #f0f6ff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-700); }
+::-webkit-scrollbar-thumb { background: var(--bg-500); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2a3d5a; }
+
+/* ── Cards ─────────────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-700);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover { border-color: var(--border-h); }
+
+.card-glow {
+  background: var(--bg-700);
+  border: 1px solid rgba(255, 92, 26, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 0 40px rgba(255, 92, 26, 0.06);
+}
+
+/* ── Progress bars ──────────────────────────────────────────────────── */
+.progress-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  border-radius: 99px;
+  width: 0%;
+  transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Badges ─────────────────────────────────────────────────────────── */
+.badge-green  { color: #10b981; background: rgba(16,185,129,0.12);  border: 1px solid rgba(16,185,129,0.25);  border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+.badge-blue   { color: #4f8ef7; background: rgba(79,142,247,0.12);  border: 1px solid rgba(79,142,247,0.25);  border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+.badge-yellow { color: #f59e0b; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.25); border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+.badge-red    { color: #ef4444; background: rgba(239,68,68,0.12);   border: 1px solid rgba(239,68,68,0.25);   border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+.badge-gray   { color: #8ba3c4; background: rgba(139,163,196,0.10); border: 1px solid rgba(139,163,196,0.2);  border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+
+/* ── Input ──────────────────────────────────────────────────────────── */
+.input-field {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  color: #f0f6ff;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  width: 100%;
+}
+.input-field::placeholder { color: #4a6380; }
+.input-field:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255,92,26,0.15);
+  background: rgba(255,255,255,0.06);
+}
+
+/* ── Btn primary ────────────────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #ff5c1a 0%, #e04515 100%);
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+  box-shadow: 0 4px 24px rgba(255,92,26,0.35);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(255,92,26,0.5);
+  filter: brightness(1.08);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+/* ── Shimmer skeleton ────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-600) 0%, #1f3354 50%, var(--bg-600) 100%);
+  background-size: 400px 100%;
+  border-radius: 8px;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* ── Stagger delays ─────────────────────────────────────────────────── */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+
+/* ── Section title ──────────────────────────────────────────────────── */
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4a6380;
+}
+
+/* ── Odds display ────────────────────────────────────────────────────── */
+.odds-value {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--orange);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Form result badges ────────────────────────────────────────────── */
+.form-V { background: rgba(16,185,129,0.2);  color: #10b981; border: 1px solid rgba(16,185,129,0.3);  }
+.form-N { background: rgba(139,163,196,0.2); color: #8ba3c4; border: 1px solid rgba(139,163,196,0.3); }
+.form-D { background: rgba(239,68,68,0.2);   color: #ef4444; border: 1px solid rgba(239,68,68,0.3);   }
+
+/* ── Nav ─────────────────────────────────────────────────────────────── */
+.nav-blur {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(3,7,15,0.8);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
